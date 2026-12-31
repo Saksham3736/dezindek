@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 import { OrbitCardCarousel } from '@/components/landing/OrbitCardCarousel';
+import { smoothScrollTo } from '@/components/landing/LandingNav';
 
 interface WelcomeHeroProps {
   ready?: boolean;
@@ -12,7 +13,9 @@ interface WelcomeHeroProps {
 export function WelcomeHero({ ready = true }: WelcomeHeroProps) {
   const handleExploreClick = () => {
     const el = document.getElementById('transform');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) {
+      smoothScrollTo(el.getBoundingClientRect().top + window.scrollY - 64);
+    }
   };
 
   return (

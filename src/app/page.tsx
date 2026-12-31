@@ -19,7 +19,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#09090B] text-[#F4F4F5] overflow-x-clip">
       <WelcomeSplash onRevealStart={handleRevealStart} />
       <LandingNav />
-      <main>
+      <main className="pt-16">
         <WelcomeHero ready={heroReady} />
         <TransformationStage />
         <ScrollShowcase />

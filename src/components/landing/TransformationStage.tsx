@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { CheckCircle2, Code2, Sparkles } from 'lucide-react';
 
 export function TransformationStage() {
@@ -17,9 +17,17 @@ export function TransformationStage() {
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress: rawProgress } = useScroll({
     target: stageRef,
     offset: ['start start', 'end end'],
+  });
+
+  // Velvet-smooth spring interpolation so wheel/trackpad jumps feel effortless
+  const scrollYProgress = useSpring(rawProgress, {
+    stiffness: 120,
+    damping: 26,
+    mass: 0.35,
+    restDelta: 0.001,
   });
 
   // Safe, viewport-aware scatter offsets so tokens never clip on 360px mobile
@@ -85,7 +93,7 @@ export function TransformationStage() {
       ref={stageRef}
       className="scroll-mt-16 relative h-[145vh] w-full border-b border-[#27272A]/80 bg-[#09090B]"
     >
-      <div className="sticky top-16 flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center overflow-x-clip bg-[#09090B] px-4 sm:px-6 lg:px-8 py-6">
+      <div className="sticky top-16 z-10 flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center overflow-x-clip bg-[#09090B] px-4 sm:px-6 lg:px-8 py-6">
         {/* Ambient radial glow */}
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12)_0%,rgba(6,182,212,0.05)_34%,rgba(9,9,11,0)_68%)]"
