@@ -33,9 +33,9 @@ A 5-step single-page wizard where users define:
 ---
 
 ## Current Context Snapshot (Sync With `index.md`)
-- **Current Phase:** Phase 6 — Landing Story, Transformation & Creator Spotlight Complete
-- **Last Completed Milestone:** Built the new `/` experience (`LandingNav`, `WelcomeHero` with 3D prisms, scroll-scrubbed `TransformationStage`, sticky 5-step `ScrollShowcase`, and `CreatorSection` powered by `src/data/creator.ts`), moved the 5-step interactive wizard verbatim to `/studio`, and verified `npx tsc --noEmit` + HTTP 200 on both `/` and `/studio`.
-- **Next Immediate Task:** Replace the placeholder photo, name, bio, and links in `src/data/creator.ts` once the user shares their image and details.
+- **Current Phase:** Phase 6 — Complete End-to-End MVP Live
+- **Last Completed Milestone:** Populated the Creator Spotlight card with Saksham Kumar's portrait (`public/saksham.jpeg`), role, bio, 6 technical competencies, and all 6 social/contact links, with compact mobile `4:5` responsive photo sizing.
+- **Next Immediate Task:** Commit and push latest UI polish (Uiverse loaders/carousel, layout fixes, creator profile) to GitHub, then optionally deploy to Vercel.
 - **Known Blockers / Notes:** Text rationale generation works live via `gemini-3.5-flash`. Image generation (`gemini-2.5-flash-image`) currently hits `429 RESOURCE_EXHAUSTED` (Free Tier `limit: 0`) on this key, so Step 5 gracefully displays the crisp **Exact Spec Card (HTML)** with PNG/PDF + CSS/Tailwind export.
 
 ---

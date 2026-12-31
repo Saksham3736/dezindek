@@ -1,0 +1,85 @@
+/*
+ * From Uiverse.io by ilkhoeri - https://uiverse.io/ilkhoeri/swift-panda-38
+ * MIT License, Copyright (c) ilkhoeri (ilkhoeri)
+ */
+
+.wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.inner {
+  --w: 58px;
+  --h: 88px;
+  --translateZ: calc(var(--w) + var(--h) - 18px);
+  --rotateX: -14deg;
+  --perspective: 950px;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  z-index: 2;
+  transform-style: preserve-3d;
+  transform: perspective(var(--perspective));
+  animation: rotating 20s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    --w: 76px;
+    --h: 114px;
+    --translateZ: calc(var(--w) + var(--h) - 10px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    --w: 88px;
+    --h: 132px;
+    --translateZ: calc(var(--w) + var(--h) - 6px);
+  }
+}
+
+@keyframes rotating {
+  from {
+    transform: perspective(var(--perspective)) rotateX(var(--rotateX)) rotateY(0);
+  }
+  to {
+    transform: perspective(var(--perspective)) rotateX(var(--rotateX)) rotateY(1turn);
+  }
+}
+
+.card {
+  position: absolute;
+  border: 2px solid rgba(var(--color-card), 1);
+  border-radius: 12px;
+  overflow: hidden;
+  inset: 0;
+  transform: rotateY(calc((360deg / var(--quantity)) * var(--index)))
+    translateZ(var(--translateZ));
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0000
+    radial-gradient(
+      circle,
+      rgba(var(--color-card), 0.2) 0%,
+      rgba(var(--color-card), 0.6) 80%,
+      rgba(var(--color-card), 0.9) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    animation: none;
+    transform: perspective(var(--perspective)) rotateX(var(--rotateX)) rotateY(18deg);
+  }
+}

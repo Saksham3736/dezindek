@@ -262,7 +262,7 @@ function ChapterVisual({ chapter }: { chapter: ShowcaseChapter }) {
               className="absolute h-6 w-16 rounded-full border border-white/30 shadow-lg"
               style={{
                 backgroundColor: chapter.tertiaryHex,
-                transform: 'translate(60px, -42px) rotate(6deg)',
+                transform: 'translate(42px, -38px) rotate(6deg)',
               }}
             />
           </div>
@@ -326,11 +326,11 @@ export function ScrollShowcase() {
   return (
     <section
       id="how-it-works"
-      className="relative border-b border-[#27272A]/80 bg-[#09090B] px-4 sm:px-6 lg:px-8 py-20 sm:py-28"
+      className="scroll-mt-16 relative border-b border-[#27272A]/80 bg-[#09090B] px-4 sm:px-6 lg:px-8 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
-        <div className="mb-14 max-w-2xl">
+        <div className="mb-12 max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#71717A] mb-3">
             How DEZINDEK Works · Step by Step
           </p>
@@ -346,14 +346,14 @@ export function ScrollShowcase() {
         {/* Sticky Split Story on Desktop; Stacked Cards on Mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left: Vertical Scroll Chapters */}
-          <div className="lg:col-span-6 space-y-14 lg:space-y-28">
+          <div className="lg:col-span-6 space-y-8 lg:space-y-16">
             {CHAPTERS.map((chapter) => {
               const isActive = activeId === chapter.id;
               return (
                 <motion.article
                   key={chapter.id}
                   onViewportEnter={() => setActiveId(chapter.id)}
-                  viewport={{ amount: 0.45, margin: '-12% 0px -25% 0px' }}
+                  viewport={{ amount: 0.3, margin: '-15% 0px -35% 0px' }}
                   onClick={() => setActiveId(chapter.id)}
                   className={`rounded-2xl border p-6 sm:p-7 transition-all duration-300 cursor-pointer ${
                     isActive
@@ -402,7 +402,7 @@ export function ScrollShowcase() {
           </div>
 
           {/* Right: Desktop Sticky Visual Stage */}
-          <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-28">
+          <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-24">
             <div className="mb-3 flex items-center justify-between px-1">
               <div className="flex items-center gap-1.5">
                 {CHAPTERS.map((ch) => (
@@ -437,7 +437,7 @@ export function ScrollShowcase() {
         </div>
 
         {/* Closing Action Banner */}
-        <div className="mt-20 rounded-3xl border border-[#27272A] bg-gradient-to-br from-[#121215] via-[#121215] to-[#1A1A24] p-7 sm:p-12 text-center">
+        <div className="mt-16 rounded-3xl border border-[#27272A] bg-gradient-to-br from-[#121215] via-[#121215] to-[#1A1A24] p-7 sm:p-12 text-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
             Your turn to build
           </p>

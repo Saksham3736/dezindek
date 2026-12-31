@@ -7,7 +7,6 @@ import {
   Maximize2,
   Printer,
   RefreshCw,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { toPng } from 'html-to-image';
@@ -18,6 +17,7 @@ import { hexToRgba, pickReadableText } from '@/lib/contrast';
 import { buildLocalFallbackRationale } from '@/lib/promptBuilder';
 import { ContrastBadge } from '@/components/shared/ContrastBadge';
 import { CodeExportPanel } from '@/components/shared/CodeExportPanel';
+import { GeneratingLoader } from '@/components/shared/GeneratingLoader';
 import type { GenerateDeckPayload } from '@/types/deck';
 
 const LOADING_MESSAGES = [
@@ -226,25 +226,20 @@ export function Step5Output({ onRegenerate }: Step5OutputProps) {
         </div>
       )}
 
-      {/* 2-Column Deliverable Screen: Left ~65% (8/12) | Right ~35% (4/12) */}
+      {/* Full-stage Uiverse GeneratingLoader while awaiting /api/generate-deck */}
+      {isGenerating ? (
+        <div className="relative overflow-hidden rounded-2xl border border-[#27272A] bg-[#09090B] min-h-[420px] sm:min-h-[480px] flex flex-col items-center justify-center px-6 py-16 text-center">
+          <GeneratingLoader />
+          <p className="mt-4 font-mono text-xs text-[#A1A1AA]">
+            {LOADING_MESSAGES[loadingIdx]}
+          </p>
+        </div>
+      ) : (
+      /* 2-Column Deliverable Screen: Left ~65% (8/12) | Right ~35% (4/12) */
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN (Poster / Exact HTML Spec Card) */}
         <div className="lg:col-span-8 space-y-3">
-          {isGenerating ? (
-            <div className="relative overflow-hidden rounded-2xl border border-[#27272A] bg-[#121215] aspect-[16/10] flex flex-col items-center justify-center p-6 text-center shimmer-overlay">
-              <div className="relative z-10 flex flex-col items-center gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#27272A] bg-[#1A1A1F]">
-                  <Sparkles className="h-5 w-5 text-white animate-pulse" />
-                </span>
-                <p className="font-display text-lg font-bold text-[#F4F4F5]">
-                  Generating your DEZINDEK deck
-                </p>
-                <p className="font-mono text-xs text-[#A1A1AA]">
-                  {LOADING_MESSAGES[loadingIdx]}
-                </p>
-              </div>
-            </div>
-          ) : viewMode === 'poster' && result?.imageBase64 ? (
+          {viewMode === 'poster' && result?.imageBase64 ? (
             <div className="group relative overflow-hidden rounded-2xl border border-[#27272A] bg-[#121215]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -586,6 +581,7 @@ export function Step5Output({ onRegenerate }: Step5OutputProps) {
           <CodeExportPanel spec={payload} />
         </div>
       </div>
+      )}
 
       {/* Lightbox Modal for Zooming AI Poster */}
       {zoomOpen && result?.imageBase64 && (
