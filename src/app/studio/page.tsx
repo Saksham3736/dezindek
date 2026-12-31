@@ -94,7 +94,7 @@ export default function StudioPage() {
   }, [setError, setGenerating, setResult]);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F4F4F5] overflow-x-hidden flex flex-col">
+    <div className="min-h-screen bg-[#09090B] text-[#F4F4F5] overflow-x-clip flex flex-col">
       <Suspense fallback={null}>
         <StudioStepSync />
       </Suspense>

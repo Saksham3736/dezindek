@@ -47,13 +47,13 @@ export function TransformationStage() {
   const t6Y = useTransform(scrollYProgress, [0, 0.5, 0.8], [sy * 1.18, 12, 0]);
 
   // Scattered chips fade out right as the structured deck locks in
-  const rawOpacity = useTransform(scrollYProgress, [0, 0.42, 0.68], [1, 0.85, 0]);
-  const rawScale = useTransform(scrollYProgress, [0, 0.68], [1, 0.74]);
+  const rawOpacity = useTransform(scrollYProgress, [0, 0.35, 0.65], [1, 0.85, 0]);
+  const rawScale = useTransform(scrollYProgress, [0, 0.65], [1, 0.78]);
 
-  // Compiled DEZINDEK deck scales and reveals cleanly
-  const deckOpacity = useTransform(scrollYProgress, [0.35, 0.66, 1], [0, 1, 1]);
-  const deckScale = useTransform(scrollYProgress, [0.35, 0.72, 1], [0.88, 1, 1]);
-  const deckY = useTransform(scrollYProgress, [0.35, 0.72], [28, 0]);
+  // Compiled DEZINDEK deck is already hinted subtly so there is never an empty frame
+  const deckOpacity = useTransform(scrollYProgress, [0, 0.25, 0.58, 1], [0.12, 0.45, 1, 1]);
+  const deckScale = useTransform(scrollYProgress, [0, 0.58, 1], [0.88, 1, 1]);
+  const deckY = useTransform(scrollYProgress, [0, 0.58], [24, 0]);
 
   // Header & progress transitions
   const progressWidth = useTransform(scrollYProgress, [0, 1], ['8%', '100%']);
@@ -83,9 +83,9 @@ export function TransformationStage() {
     <section
       id="transform"
       ref={stageRef}
-      className="scroll-mt-16 relative h-[190vh] w-full border-b border-[#27272A]/80 bg-[#09090B]"
+      className="scroll-mt-16 relative h-[145vh] w-full border-b border-[#27272A]/80 bg-[#09090B]"
     >
-      <div className="sticky top-16 flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8 py-6">
+      <div className="sticky top-16 flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center overflow-x-clip bg-[#09090B] px-4 sm:px-6 lg:px-8 py-6">
         {/* Ambient radial glow */}
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12)_0%,rgba(6,182,212,0.05)_34%,rgba(9,9,11,0)_68%)]"
